@@ -1,0 +1,29 @@
+# Runs the Go benchmarks (go test -bench) with CodSpeed on every push to
+# main and every pull request, so each pull request gets a performance
+# report against main. Authenticates with OIDC: no token secret needed.
+name: CodSpeed
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  benchmarks:
+    name: Run benchmarks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Run the benchmarks
+        uses: CodSpeedHQ/action@v5
+        with:
+          mode: walltime
+          run: go test -run='^$' -bench=. ./...
