@@ -20,6 +20,7 @@
   <a href="https://github.com/AndronixApp/andronix/releases/latest"><img alt="Installer release" src="https://img.shields.io/github/v/release/AndronixApp/andronix?label=installer&style=flat-square&color=E8791E"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/AndronixApp/AndronixOrigin?style=flat-square&color=19120E"></a>
   <a href="https://github.com/AndronixApp/AndronixOrigin"><img alt="Stars" src="https://img.shields.io/github/stars/AndronixApp/AndronixOrigin?style=flat-square&color=E8791E"></a>
+  <a href="https://app.codspeed.io/himudx0-prog/AndronixOrigin?utm_source=badge"><img src="https://img.shields.io/endpoint?url=https://codspeed.io/badge.json" alt="CodSpeed"/></a>
 </p>
 
 <p align="center">
@@ -224,6 +225,7 @@ To get Andronix 2.0, update the app from [Google Play](https://play.google.com/s
 ci/build-go.sh                    # all binaries into dist/ (arm, i686 and x86_64 need the Android NDK or Docker)
 NO_NDK=1 ci/build-go.sh           # quick: linux builds + android aarch64
 go test ./...
+go test -run='^$' -bench=. ./... # benchmarks (rootfs extraction, compat rules, config loading)
 tests/smoke.sh                    # end to end in a Termux-like Docker box (tests/Dockerfile)
 tests/screens.sh debian xfce      # install a desktop and take screenshots
 ci/build-rootfs.sh debian aarch64 # a clean rootfs tarball
